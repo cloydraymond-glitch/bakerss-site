@@ -39,7 +39,7 @@ export default async function handler(req, res) {
   const sender = string(process.env.CLEANING_FROM_EMAIL, 254);
   if (!apiKey || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(sender)) {
     console.error('cleaning_email_config_missing', {eventId});
-    return reply(res, 503, {success:false, message:'Online requests are temporarily unavailable. Please call 843-467-7136 so we can help.'});
+    return reply(res, 503, {success:false, message:'Online requests are temporarily unavailable. Please call 843-428-6135 so we can help.'});
   }
   const fields = {
     'Name':name, 'Phone':phone, 'Email':email || 'Not provided', 'ZIP code':zip,
@@ -94,7 +94,7 @@ export default async function handler(req, res) {
   }
   if (!emailAccepted) {
     console.error('cleaning_email_not_confirmed', {eventId, ...emailDiagnostic});
-    return reply(res, 502, {success:false, message:'We could not confirm your request. Please call 843-467-7136 so we can help.'});
+    return reply(res, 502, {success:false, message:'We could not confirm your request. Please call 843-428-6135 so we can help.'});
   }
   // Email acceptance is independent of advertising measurement; never lose a lead because Meta fails.
   if (body.measurement === true && process.env.META_CAPI_ACCESS_TOKEN) {

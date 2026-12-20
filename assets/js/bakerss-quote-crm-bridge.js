@@ -9,7 +9,7 @@
   const notice = document.createElement('div');
   notice.setAttribute('role', 'status');
   notice.style.cssText = 'padding:12px 14px;margin:12px 0;background:#281523;border:1px solid #e8197d;border-radius:10px;color:#fff;font-size:13px;line-height:1.6';
-  notice.textContent = 'Staging CRM test mode: an email and detailed description are required. Photos are temporarily unavailable through the form. Submit your request first, then text photos to 843-467-7136.';
+  notice.textContent = 'Staging CRM test mode: an email and detailed description are required. Photos are temporarily unavailable through the form. Submit your request first, then email photos to info@bakerss.com.';
   form.insertBefore(notice, go);
   const email = document.getElementById('email');
   const details = document.getElementById('details');
@@ -95,7 +95,7 @@
     const photoInput = document.getElementById('photos');
     // The original form maintains its selected files in a closure, so use the rendered list.
     if (document.querySelectorAll('#files li').length || (photoInput && photoInput.files.length)) {
-      msg('Photo uploads are temporarily unavailable. Please submit your request without photos, then text the photos to 843-467-7136 with your name and service.');
+      msg('Photo uploads are temporarily unavailable. Please submit your request without photos, then email the photos to info@bakerss.com with your name and service.');
       return;
     }
     if (!checked || !fullName || fullName.length < 2 || fullName.length > 120 ||
@@ -168,7 +168,7 @@
       done.classList.add('on'); done.focus();
       if (typeof window.gtag === 'function') window.gtag('event','generate_lead',{form_id:'quote_crm_staging',service,city});
     } catch (e) {
-      msg('We could not confirm receipt in Bakerss OS. Your information remains here. Do NOT assume the request was received. Please call 843-467-7136 or choose existing email delivery.');
+      msg('We could not confirm receipt in Bakerss OS. Your information remains here. Do NOT assume the request was received. Please call 843-428-6135 or choose existing email delivery.');
       if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
     } finally {
       clearTimeout(timeout);
